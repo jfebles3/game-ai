@@ -1,0 +1,20 @@
+[project]
+name = "game-ai"
+version = "0.1.0"
+description = "Reinforcement learning agents that learn to beat video games"
+requires-python = ">=3.13"
+dependencies = [
+    "torch",
+    "stable-baselines3[extra]",
+    "gymnasium",
+    "tensorboard",
+]
+
+# PyTorch's GPU build lives on its own index; cu134 matches drivers that support CUDA 13.4+.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu134" }]
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
